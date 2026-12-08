@@ -1,7 +1,7 @@
 -- 1. выбрать номера компьютерных лабалаторий, с вакантной должностью заведующего лабалаторией
 SELECT * FROM public.labs
 WHERE head_of_lab IS NULL
-AND public.labs.line_of_activity ILIKE '%компьютер%';
+AND public.labs.line_of_activity ILIKE '%компьют%';
 
 -- 2. выбрать номера всех лабалаторий, входящих в состав выпускающих кафедр
 SELECT public.labs.lab_num FROM public.labs
@@ -24,7 +24,7 @@ INTO public.graduating_labs_info
 FROM public.labs l
 INNER JOIN public.departments d ON l.department_num = d.department_num
 WHERE l.head_of_lab IS NULL 
-AND l.line_of_activity ILIKE '%компьютер%';
+AND l.line_of_activity ILIKE '%компьют%';
 
 -- 4. Добавить в созданную таблицу все лабалатории кафедр, название которых начинаются на согласные буквы.
 INSERT INTO public.graduating_labs_info (
