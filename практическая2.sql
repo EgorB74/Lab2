@@ -45,7 +45,12 @@ SELECT
     d.degree_granting_department
 FROM public.labs l
 INNER JOIN public.departments d ON l.department_num = d.department_num
-WHERE d.department_name ~* '^[бвгджзйклмнпрстфхцчшщ]';
+WHERE d.department_name ~* '^[бвгджзйклмнпрстфхцчшщ]'
+  AND NOT EXISTS (
+      SELECT 1 
+      FROM public.graduating_labs_info g 
+      WHERE g.lab_num = l.lab_num
+  );
 
 -- 5. Увеличить количество рабочих мест в 2 раза всем лабалаториям, имеющим проектное оборудование
 UPDATE public.labs
@@ -58,6 +63,7 @@ WHERE lab_num::text LIKE '2%';
 
 -- 7. Посчитать количество лабалаторий и среднее количество оборудованных мест в лабалаториях на каждой кафедре.
 SELECT 
+	d.department_num AS "Номер кафедры",
     d.department_name AS "Название кафедры",
     COUNT(l.lab_num) AS "Количество лабораторий",
     ROUND(AVG(l.jobs_ammount), 1) AS "Среднее количество мест"
